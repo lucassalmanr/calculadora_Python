@@ -52,10 +52,28 @@ def calcular():
             resultado = num1 ** num2
             etapas = f"{num1} ** {num2} = {resultado}"
 
+        elif operacao == "|":
+            num3 = float(request.form.get("num3", "").strip()) 
+            delta = (num2 * num2)  - 4*(num1*num3)
+            final = 0
+            final2= 0
+            if delta >= 0:
+                final = ((-num2) + math.sqrt(delta)) / (2 * num1)
+                final2 = (-(num2) - math.sqrt(delta)) / (2 * num1)
+            resultado =f"{final} e {final2} "
+            print(resultado)
+            etapas = "TESTE"
+            print(delta)
+            print(final)
+            print(final2)
+
+            
+
+
         
 
     return render_template(
                 'index.html',
                 etapas = etapas,
-                resultado = resultado,)
+                resultado = resultado)
             
